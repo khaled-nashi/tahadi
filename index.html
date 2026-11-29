@@ -221,7 +221,7 @@ function autoClose(w){let d=new Date("2026-11-21T23:59:59+03:00"),n=1;const iso=
 const CLOSE_AT=CLOSE_OVERRIDE?new Date(CLOSE_OVERRIDE+"T23:59:59+03:00"):autoClose(WEEK);
 const CLOSED=Date.now()>CLOSE_AT.getTime();
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-const closeTxt=()=>{const r=new Date(CLOSE_AT.getTime()+3*36e5);return DAYS[r.getUTCDay()]+" "+AR(r.getUTCDate())+"/"+AR(r.getUTCMonth()+1)};
+const closeTxt=()=>{const r=new Date(CLOSE_AT.getTime()+3*36e5);return DAYS[r.getUTCDay()]+" "+AR(r.getUTCDate())+"\u200F/\u200F"+AR(r.getUTCMonth()+1)};
 $("wkNum").textContent=AR(WEEK);$("wkRange").textContent=CLOSED?"انتهى":"حتى "+closeTxt();
 const modelFor=(key,week)=>(week-1)%D[key].models.length;
 
