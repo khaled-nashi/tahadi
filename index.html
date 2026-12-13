@@ -83,6 +83,7 @@ input:focus,select:focus{outline:none;border-color:var(--green)}
 .opt:disabled{cursor:default}
 .fb{margin-top:14px;font-weight:800;font-size:1.05rem;min-height:1.6em}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--rose)}
+.fbe{margin-top:10px;padding:10px 12px;background:#f4f6f8;border-radius:12px;color:#2b3a36;font-weight:500;font-size:.98rem;line-height:1.8}
 /* result */
 .res{text-align:center}
 .res .stars{font-size:2.6rem;letter-spacing:6px;color:var(--sun)}
@@ -291,7 +292,7 @@ function renderStim(q){
 function answer(k){
   const m=D[S.key].models[S.mi],q=m.q[S.i];S.ans.push(k);
   const bs=$("opts").querySelectorAll(".opt");bs.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("ok");else if(j===k)b.classList.add("no")});
-  const ok=k===q.c;$("fb").textContent=ok?["أحسنت! إجابة صحيحة ✓","رائع! ✓","ممتاز، استمر ✓"][S.i%3]:"إجابة غير صحيحة، والصحيحة: ("+L[q.c]+")";$("fb").className="fb "+(ok?"ok":"no");
+  const ok=k===q.c;$("fb").textContent=ok?["أحسنت! إجابة صحيحة ✓","رائع! ✓","ممتاز، استمر ✓"][S.i%3]:"إجابة غير صحيحة، والصحيحة: ("+L[q.c]+")";$("fb").className="fb "+(ok?"ok":"no");if(q.e){const d=document.createElement("div");d.className="fbe";d.textContent="💡 الشرح: "+q.e;$("fb").appendChild(d)}
   const dots=$("dots").children;dots[S.i].className=ok?"ok":"no";
   const nb=$("nextBtn");nb.textContent=S.i===m.q.length-1?"عرض النتيجة ←":"التالي ←";nb.classList.remove("hidden");nb.focus();
 }
