@@ -84,8 +84,8 @@ const F=["visitor","visited","subj","period","date","lesson","skill","best","sug
 function save(){try{const d={st};F.forEach(f=>d[f]=$(f).value);localStorage.setItem("zyara_v1",JSON.stringify(d))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem("zyara_v1")||"null");if(!d)return;F.forEach(f=>{if(d[f]!=null)$(f).value=d[f]});Object.assign(st,d.st||{});document.querySelectorAll(".seg").forEach(sg=>{const v=st[sg.dataset.i];sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===v))})}catch(e){}}
 F.forEach(f=>$(f).addEventListener("input",save));
-function today(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"numeric",year:"numeric"}).format(new Date()).replace(/\s*هـ/,"").replace(/[\u200E\u200F]/g,"").replace(/\//g,"\u200F/\u200F")}catch(e){return""}}
-load(); if(!$("date").value) $("date").value=today();
+function today(){try{const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||"";const y=g("year").replace(/\D/g,"");return AR(g("day")+"\u200F/\u200F"+g("month")+"\u200F/\u200F"+y)}catch(e){return""}}
+load(); if(!$("date").value||/[^\u0660-\u0669\u200F\/]/.test($("date").value)) $("date").value=today();
 $("date").addEventListener("input",e=>{e.target.value=AR(e.target.value)});
 function check(){const miss=[];if(!$("visitor").value)miss.push("المعلم الزائر");if(!$("visited").value)miss.push("المعلم المُزار");if(!$("subj").value)miss.push("المادة / الفصل");const n=AX.filter((_,i)=>!st[i]).length;if(n)miss.push("تقييم "+AR(n)+" من المحاور");$("msg").textContent=miss.length?"أكمل: "+miss.join("، "):"";return !miss.length}
 function build(){const v=id=>esc(AR($(id).value));
