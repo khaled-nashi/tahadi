@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة زيارة تبادلية – نافس ١٤٤٨هـ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#17695C;--gd:#0F4D45;--gl:#E6F0EC;--gold:#E3B65B;--bd:#D5DED9}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:#F4F6F5;color:#1E2A27}
+header{background:var(--gd);color:#fff;padding:18px 16px 22px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:6px 0 0;font-size:13px;color:#CFE3DC}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--gd);border-bottom:2px solid var(--gold);padding-bottom:6px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ax{border-top:1px solid #EEF2F0;padding:10px 0}.ax:first-of-type{border-top:0}
+.ax .t{font-weight:500;font-size:15px;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{font:inherit;font-size:14px;padding:9px 4px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:#33413D}
+.seg button.on[data-v="متحقق"]{background:var(--g);color:#fff;border-color:var(--g)}
+.seg button.on[data-v="جزئي"]{background:var(--gold);color:#2b2207;border-color:var(--gold)}
+.seg button.on[data-v="غير متحقق"]{background:#B85450;color:#fff;border-color:#B85450}
+.ax input{margin-top:8px;font-size:14px;padding:8px}
+.btns{display:grid;gap:10px;margin:16px 0 30px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:14px;border:0;border-radius:12px;background:var(--g);color:#fff}
+.btn.sec{background:#fff;color:var(--gd);border:2px solid var(--g)}
+.hidden{display:none!important}
+.msg{text-align:center;font-size:14px;color:#B85450;min-height:20px}
+/* printable card */
+#sheet{position:fixed;left:-3000px;top:0;width:794px;background:#fff;padding:34px 44px;color:#1E2A27;font-size:13px}
+#sheet .hd{display:flex;justify-content:space-between;align-items:center}
+#sheet .hd div{font-size:12px;line-height:1.6}
+#sheet .ttl{background:var(--g);color:#fff;font-weight:700;font-size:17px;text-align:center;padding:4px 0;width:300px;margin:0 auto 6px}
+#sheet table{width:100%;border-collapse:collapse;margin-top:10px}
+#sheet th{background:var(--g);color:#fff;font-weight:700;padding:6px;border:1px solid #C9D6D1}
+#sheet td{border:1px solid #C9D6D1;padding:7px 8px;text-align:center}
+#sheet td.l{background:var(--gl);color:var(--gd);font-weight:700;width:18%}
+#sheet td.v{text-align:right}
+#sheet h3{margin:16px 0 0;color:var(--gd);font-size:16px;border-bottom:2px solid var(--gold);padding-bottom:3px}
+#sheet .box{border:1px solid #C9D6D1;min-height:70px;padding:8px;margin-top:8px;white-space:pre-wrap;line-height:1.7}
+#sheet .sig{display:flex;justify-content:space-around;margin-top:22px;text-align:center;font-size:13px;line-height:1.9}
+#sheet .ft{text-align:center;color:#888;font-size:11px;margin-top:18px}
+.mk{font-size:16px;font-weight:700}
+@media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:absolute;left:0;top:0}}
+</style></head><body>
+<header><h1>بطاقة زيارة تبادلية</h1><p id="hsub">الاختبارات الوطنية (نافس) ١٤٤٨هـ</p></header>
+<section id="setup" class="hidden" style="max-width:720px;margin:0 auto;padding:14px">
+<div class="card"><h2>إعداد البطاقة لمدرستك</h2>
+<label for="cS">اسم المدرسة</label><input id="cS" placeholder="مثال: مدرسة ............ الابتدائية">
+<label for="cE">إدارة التعليم</label><input id="cE" placeholder="مثال: الإدارة العامة للتعليم بمنطقة ............">
+<label for="cC">اسم منسق نافس</label><input id="cC">
+<label for="cT">أسماء المعلمين (كل اسم في سطر)</label><textarea id="cT" style="min-height:140px"></textarea>
+<label for="cU">المواد والفصول (كل واحد في سطر)</label><textarea id="cU" style="min-height:140px" placeholder="الرياضيات – ثالث ١&#10;لغتي – ثالث ١&#10;العلوم – سادس ١"></textarea>
+<div class="btns"><button class="btn" id="mk">إنشاء رابط المدرسة</button></div>
+<label>رابط المدرسة (أرسله للمعلمين)</label><textarea id="out" readonly style="min-height:90px;direction:ltr;font-size:12px"></textarea>
+<div class="btns"><button class="btn sec" id="cp">نسخ الرابط</button><button class="btn sec" id="op">فتح البطاقة للتجربة</button></div>
+</div></section>
+<section id="need" class="hidden" style="max-width:720px;margin:0 auto;padding:14px"><div class="card"><h2>الرابط غير مكتمل</h2><p>هذا الرابط يحتاج إعداد بيانات المدرسة. اطلب الرابط الخاص بمدرستك من منسق نافس.</p></div></section>
+<main id="mainForm">
+<div class="card"><h2>البيانات</h2>
+<label for="visitor">المعلم الزائر</label><select id="visitor"></select>
+<label for="visited">المعلم المُزار</label><select id="visited"></select>
+<div class="row"><div><label for="subj">المادة / الفصل</label><select id="subj"></select></div>
+<div><label for="period">الحصة</label><select id="period"></select></div></div>
+<label for="date">التاريخ (هجري)</label><input id="date" inputmode="numeric" placeholder="مثال: ١٢/٧/١٤٤٨">
+<label for="lesson">عنوان الدرس</label><input id="lesson" placeholder="اكتب عنوان الدرس">
+<label for="skill">مهارة نافس المستهدفة</label><input id="skill" placeholder="مثال: الفكرة الرئيسة للنص">
+</div>
+<div class="card"><h2>محاور الملاحظة</h2><div id="axes"></div></div>
+<div class="card"><h2>ممارسة مميزة أنقلها إلى فصلي</h2><textarea id="best" placeholder="اكتب الممارسة المميزة"></textarea></div>
+<div class="card"><h2>مقترح تطويري للزميل</h2><textarea id="sugg" placeholder="اكتب المقترح"></textarea></div>
+<div class="msg" id="msg"></div>
+<div class="btns">
+<button class="btn" id="share">حفظ البطاقة صورة وإرسالها</button>
+<button class="btn sec" id="print">طباعة / حفظ PDF</button>
+<button class="btn sec" id="clear">بطاقة جديدة (مسح الحقول)</button>
+</div>
+</main>
+<div id="sheet"></div>
+<script type="text/plain" id="logoSrc"></script>
+<script>
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+let CFG=null;try{const m=location.hash.match(/c=([^&]+)/);if(m)CFG=JSON.parse(b64d(m[1]))}catch(e){CFG=null}
+const SETUP=/[?&]setup/.test(location.search)||/setup/.test(location.hash)&&!CFG;
+if(SETUP){document.getElementById("setup").classList.remove("hidden");document.getElementById("mainForm").classList.add("hidden");
+ const g=id=>document.getElementById(id);
+ const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
+ g("mk").onclick=()=>{const c={s:g("cS").value.trim(),e:g("cE").value.trim(),c:g("cC").value.trim(),t:lines(g("cT").value),u:lines(g("cU").value)};
+  if(!c.s||!c.t.length||!c.u.length){g("out").value="أكمل اسم المدرسة والمعلمين والمواد";return}
+  g("out").value=location.origin+location.pathname+"#c="+b64e(JSON.stringify(c))};
+ g("cp").onclick=async()=>{try{await navigator.clipboard.writeText(g("out").value)}catch(e){g("out").select();document.execCommand("copy")}};
+ g("op").onclick=()=>{if(g("out").value.startsWith("http"))window.open(g("out").value,"_blank")};
+}else if(!CFG){document.getElementById("need").classList.remove("hidden");document.getElementById("mainForm").classList.add("hidden")}
+if(!CFG)CFG={s:"",e:"",c:"",t:[],u:[]};
+document.getElementById("hsub").textContent=(CFG.s?CFG.s+" • ":"")+"الاختبارات الوطنية (نافس) ١٤٤٨هـ";
+const KEY="zyara_"+b64e(CFG.s||"x").slice(0,24);
+const T=CFG.t.concat(CFG.c&&!CFG.t.includes(CFG.c)?[CFG.c]:[]);
+const S=CFG.u;
+const AX=["ربط هدف الدرس بمؤشرات نافس ونواتج التعلم","تفعيل النافذة اليومية أو سؤال بنمط نافس","استراتيجيات تدريس متنوعة تراعي مستويات الطلاب","أسئلة تفكير عليا (تفسير، استنتاج، تبرير)","دعم الطلاب الضعاف (مجموعات علاجية)","التقويم التكويني وسؤال الخروج","إدارة الوقت وتفاعل الطلاب"];
+const AR=s=>String(s).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function opts(el,arr,ph){el.innerHTML='<option value="">'+ph+'</option>'+arr.map(x=>'<option>'+x+'</option>').join("")}
+opts($("visitor"),T,"— اختر —");opts($("visited"),T,"— اختر —");opts($("subj"),S,"— اختر —");
+opts($("period"),["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],"— اختر —");
+const st={};
+$("axes").innerHTML=AX.map((a,i)=>'<div class="ax"><div class="t">'+AR(i+1)+') '+a+'</div><div class="seg" data-i="'+i+'">'+["متحقق","جزئي","غير متحقق"].map(v=>'<button type="button" data-v="'+v+'">'+v+'</button>').join("")+'</div><input id="n'+i+'" placeholder="ملاحظة (اختياري)"></div>').join("");
+document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=sg.dataset.i;st[i]=b.dataset.v;sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));save()}));
+const F=["visitor","visited","subj","period","date","lesson","skill","best","sugg"].concat(AX.map((_,i)=>"n"+i));
+function save(){try{const d={st};F.forEach(f=>d[f]=$(f).value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;F.forEach(f=>{if(d[f]!=null)$(f).value=d[f]});Object.assign(st,d.st||{});document.querySelectorAll(".seg").forEach(sg=>{const v=st[sg.dataset.i];sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===v))})}catch(e){}}
+F.forEach(f=>$(f).addEventListener("input",save));
+function today(){try{const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||"";const y=g("year").replace(/\D/g,"");return AR(g("day")+"\u200F/\u200F"+g("month")+"\u200F/\u200F"+y)}catch(e){return""}}
+load(); if(!$("date").value||/[^\u0660-\u0669\u200F\/]/.test($("date").value)) $("date").value=today();
+$("date").addEventListener("input",e=>{e.target.value=AR(e.target.value)});
+function check(){const miss=[];if(!$("visitor").value)miss.push("المعلم الزائر");if(!$("visited").value)miss.push("المعلم المُزار");if(!$("subj").value)miss.push("المادة / الفصل");const n=AX.filter((_,i)=>!st[i]).length;if(n)miss.push("تقييم "+AR(n)+" من المحاور");$("msg").textContent=miss.length?"أكمل: "+miss.join("، "):"";return !miss.length}
+function build(){const v=id=>esc(AR($(id).value));
+const rows=AX.map((a,i)=>'<tr><td>'+AR(i+1)+'</td><td class="v">'+a+'</td>'+["متحقق","جزئي","غير متحقق"].map(x=>'<td class="mk">'+(st[i]===x?"✓":"")+'</td>').join("")+'<td class="v">'+v("n"+i)+'</td></tr>').join("");
+$("sheet").innerHTML='<div class="hd"><div>المملكة العربية السعودية<br>وزارة التعليم<br><b>'+esc(CFG.e)+'</b><br><b>'+esc(CFG.s)+'</b></div><div style="text-align:center"><div class="ttl">بطاقة زيارة تبادلية</div></div><div>العام الدراسي: ١٤٤٨هـ<br>الصفان الثالث والسادس<br>الاختبارات الوطنية (نافس)<br>منسق نافس: '+esc(CFG.c)+'</div></div>'
++'<table><tr><td class="l">المعلم الزائر</td><td class="v">'+v("visitor")+'</td><td class="l">المعلم المُزار</td><td class="v">'+v("visited")+'</td></tr><tr><td class="l">المادة / الفصل</td><td class="v">'+v("subj")+'</td><td class="l">التاريخ / الحصة</td><td class="v">'+v("date")+'هـ – الحصة '+v("period")+'</td></tr><tr><td class="l">عنوان الدرس</td><td class="v">'+v("lesson")+'</td><td class="l">مهارة نافس المستهدفة</td><td class="v">'+v("skill")+'</td></tr></table>'
++'<h3>محاور الملاحظة</h3><table><tr><th>م</th><th>المحور</th><th>متحقق</th><th>جزئي</th><th>غير متحقق</th><th>ملاحظة</th></tr>'+rows+'</table>'
++'<h3>ممارسة مميزة أنقلها إلى فصلي</h3><div class="box">'+v("best")+'</div><h3>مقترح تطويري للزميل</h3><div class="box">'+v("sugg")+'</div>'
++'<div class="sig"><div><b>المعلم الزائر</b><br>'+v("visitor")+'<br>التوقيع: ............</div><div><b>المعلم المُزار</b><br>'+v("visited")+'<br>التوقيع: ............</div><div><b>منسق نافس</b><br>'+esc(CFG.c)+'<br>التوقيع: ............</div></div><div class="ft">بطاقة زيارة تبادلية – نافس ١٤٤٨هـ | '+esc(CFG.s)+'</div>'}
+const LOGO=new Image();LOGO.src=document.querySelector("#logoSrc").textContent;
+async function drawCard(){
+const FF='"IBM Plex Sans Arabic",system-ui,sans-serif';
+try{await Promise.all([document.fonts.load('400 14px "IBM Plex Sans Arabic"'),document.fonts.load('700 14px "IBM Plex Sans Arabic"')])}catch(e){}
+if(!LOGO.complete)await new Promise(r=>{LOGO.onload=r;LOGO.onerror=r;setTimeout(r,1500)});
+const W=794,H=1123,K=2,c=document.createElement("canvas");c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);
+x.fillStyle="#fff";x.fillRect(0,0,W,H);x.direction="rtl";x.textBaseline="middle";
+const G="#17695C",GD="#0F4D45",GL="#E6F0EC",GOLD="#E3B65B",BD="#C9D6D1";
+const f=(s,w)=>x.font=(w||400)+" "+s+"px "+FF;
+const T=(t,X,Y,o={})=>{f(o.s||13,o.w);x.fillStyle=o.c||"#1E2A27";x.textAlign=o.a||"right";x.fillText(t,X,Y)};
+const wrap=(t,mw,s,w)=>{f(s,w);const out=[];String(t||"").split("\n").forEach(par=>{let line="";par.split(/\s+/).forEach(wd=>{const tt=line?line+" "+wd:wd;if(x.measureText(tt).width>mw&&line){out.push(line);line=wd}else line=tt});out.push(line)});return out};
+const box=(X,Y,w,h,fill)=>{if(fill){x.fillStyle=fill;x.fillRect(X,Y,w,h)}x.strokeStyle=BD;x.lineWidth=1;x.strokeRect(X,Y,w,h)};
+const v=id=>AR($(id).value.trim());
+const L=44,R=750,CW=R-L;
+// header
+["المملكة العربية السعودية","وزارة التعليم",CFG.e,CFG.s].forEach((t,i)=>T(t,R,52+i*19,{s:12,w:i>1?700:400}));
+["العام الدراسي: ١٤٤٨هـ","الصفان الثالث والسادس","الاختبارات الوطنية (نافس)","منسق نافس: "+CFG.c].forEach((t,i)=>T(t,L+192,52+i*19,{s:12}));
+x.fillStyle=G;x.fillRect(247,34,300,26);T("بطاقة زيارة تبادلية",397,47,{s:15,w:700,c:"#fff",a:"center"});
+if(LOGO.naturalWidth){const lh=52,lw=LOGO.naturalWidth*lh/LOGO.naturalHeight;x.drawImage(LOGO,397-lw/2,66,lw,lh)}
+x.fillStyle=GOLD;x.fillRect(L,128,CW,2);
+// info table
+let y=138;const cw=[115,238,115,238];const info=[["المعلم الزائر",v("visitor"),"المعلم المُزار",v("visited")],["المادة / الفصل",v("subj"),"التاريخ / الحصة",v("date")+"هـ – الحصة "+v("period")],["عنوان الدرس",v("lesson"),"مهارة نافس المستهدفة",v("skill")]];
+info.forEach(r=>{const ls=r.map((t,k)=>wrap(t,cw[k]-16,13,k%2?400:700));const rh=Math.max(36,...ls.map(a=>a.length*18+14));let X=R;
+r.forEach((t,k)=>{box(X-cw[k],y,cw[k],rh,k%2?null:GL);ls[k].forEach((ln,i)=>T(ln,k%2?X-8:X-cw[k]/2,y+rh/2+(i-(ls[k].length-1)/2)*18,{s:13,w:k%2?400:700,c:k%2?"#1E2A27":GD,a:k%2?"right":"center"}));X-=cw[k]});y+=rh});
+// axes
+y+=26;T("محاور الملاحظة",R,y,{s:16,w:700,c:GD});y+=14;x.fillStyle=GOLD;x.fillRect(L,y,CW,2);y+=8;
+const aw=[32,318,64,52,80];aw.push(CW-aw.reduce((a,b)=>a+b,0));const ah=["م","المحور","متحقق","جزئي","غير متحقق","ملاحظة"];
+let X=R;ah.forEach((t,k)=>{box(X-aw[k],y,aw[k],28,G);T(t,X-aw[k]/2,y+14,{s:12.5,w:700,c:"#fff",a:"center"});X-=aw[k]});y+=28;
+AX.forEach((a,i)=>{const nl=wrap(v("n"+i),aw[5]-10,11);const rh=Math.max(34,nl.length*15+10);X=R;
+const cells=[AR(i+1),a,"","","",""];aw.forEach((w_,k)=>{box(X-w_,y,w_,rh);
+if(k===0)T(cells[0],X-w_/2,y+rh/2,{s:12,a:"center"});
+if(k===1)T(a,X-8,y+rh/2,{s:12.5});
+if(k>=2&&k<=4&&st[i]===["متحقق","جزئي","غير متحقق"][k-2])T("✓",X-w_/2,y+rh/2,{s:17,w:700,a:"center",c:k===2?G:k===3?"#9A7314":"#B85450"});
+if(k===5)nl.forEach((ln,j)=>T(ln,X-5,y+rh/2+(j-(nl.length-1)/2)*15,{s:11}));X-=w_});y+=rh});
+// boxes
+const tb=(title,id)=>{y+=26;T(title,R,y,{s:16,w:700,c:GD});y+=14;x.fillStyle=GOLD;x.fillRect(L,y,CW,2);y+=8;const ls=wrap(v(id),CW-20,13);const bh=Math.max(64,ls.length*21+18);box(L,y,CW,bh);ls.forEach((ln,j)=>T(ln,R-10,y+18+j*21,{s:13}));y+=bh};
+tb("ممارسة مميزة أنقلها إلى فصلي","best");tb("مقترح تطويري للزميل","sugg");
+// signatures
+y+=34;[[R-110,"المعلم الزائر",v("visitor")],[397,"المعلم المُزار",v("visited")],[L+110,"منسق نافس",CFG.c]].forEach(([cx,a,b])=>{T(a,cx,y,{s:13,w:700,a:"center"});T(b,cx,y+22,{s:13,a:"center"});T("التوقيع: ............",cx,y+44,{s:12,a:"center"})});
+T("بطاقة زيارة تبادلية – نافس ١٤٤٨هـ | "+CFG.s,397,Math.max(y+80,H-24),{s:10.5,c:"#888",a:"center"});
+return c}
+$("share").onclick=async()=>{if(!check())return;$("msg").style.color="#17695C";$("msg").textContent="جاري تجهيز الصورة…";
+try{const c=await drawCard();const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+const name="زيارة_"+($("visitor").value||"")+"_"+($("visited").value||"")+".png";const file=new File([blob],name,{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"بطاقة زيارة تبادلية"})}catch(e){}$("msg").textContent="تم ✓"}
+else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();$("msg").textContent="تم حفظ الصورة ✓ أرسلها لمنسق نافس"}}
+catch(e){$("msg").style.color="#B85450";$("msg").textContent="تعذّر إنشاء الصورة، استخدم زر الطباعة / PDF"}};
+$("print").onclick=()=>{if(!check())return;build();setTimeout(()=>window.print(),100)};
+$("clear").onclick=()=>{if(!confirm("مسح كل الحقول؟"))return;try{localStorage.removeItem(KEY)}catch(e){};location.reload()};
+</script></body></html>
