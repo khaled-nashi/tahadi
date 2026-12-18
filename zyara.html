@@ -94,7 +94,7 @@ $("sheet").innerHTML='<div class="hd"><div>المملكة العربية الس�
 +'<table><tr><td class="l">المعلم الزائر</td><td class="v">'+v("visitor")+'</td><td class="l">المعلم المُزار</td><td class="v">'+v("visited")+'</td></tr><tr><td class="l">المادة / الفصل</td><td class="v">'+v("subj")+'</td><td class="l">التاريخ / الحصة</td><td class="v">'+v("date")+'هـ – الحصة '+v("period")+'</td></tr><tr><td class="l">عنوان الدرس</td><td class="v">'+v("lesson")+'</td><td class="l">مهارة نافس المستهدفة</td><td class="v">'+v("skill")+'</td></tr></table>'
 +'<h3>محاور الملاحظة</h3><table><tr><th>م</th><th>المحور</th><th>متحقق</th><th>جزئي</th><th>غير متحقق</th><th>ملاحظة</th></tr>'+rows+'</table>'
 +'<h3>ممارسة مميزة أنقلها إلى فصلي</h3><div class="box">'+v("best")+'</div><h3>مقترح تطويري للزميل</h3><div class="box">'+v("sugg")+'</div>'
-+'<div class="sig"><div><b>المعلم الزائر</b><br>'+v("visitor")+'<br>التوقيع: ............</div><div><b>المعلم المُزار</b><br>'+v("visited")+'<br>التوقيع: ............</div><div><b>منسق نافس</b><br>خالد ناشي السعدي<br>التوقيع: ............</div></div><div class="ft">سجل الاختبارات الوطنية (نافس) ١٤٤٨هـ | المدرسة المحمدية الابتدائية</div>'}
++'<div class="sig"><div><b>المعلم الزائر</b><br>'+v("visitor")+'<br>التوقيع: ............</div><div><b>المعلم المُزار</b><br>'+v("visited")+'<br>التوقيع: ............</div><div><b>مدير المدرسة</b><br>عبدالإله حمود المطلق<br>التوقيع: ............</div></div><div class="ft">سجل الاختبارات الوطنية (نافس) ١٤٤٨هـ | المدرسة المحمدية الابتدائية</div>'}
 const LOGO=new Image();LOGO.src=document.querySelector("#logoSrc").textContent;
 async function drawCard(){
 const FF='"IBM Plex Sans Arabic",system-ui,sans-serif';
@@ -133,7 +133,7 @@ if(k===5)nl.forEach((ln,j)=>T(ln,X-5,y+rh/2+(j-(nl.length-1)/2)*15,{s:11}));X-=w
 const tb=(title,id)=>{y+=26;T(title,R,y,{s:16,w:700,c:GD});y+=14;x.fillStyle=GOLD;x.fillRect(L,y,CW,2);y+=8;const ls=wrap(v(id),CW-20,13);const bh=Math.max(64,ls.length*21+18);box(L,y,CW,bh);ls.forEach((ln,j)=>T(ln,R-10,y+18+j*21,{s:13}));y+=bh};
 tb("ممارسة مميزة أنقلها إلى فصلي","best");tb("مقترح تطويري للزميل","sugg");
 // signatures
-y+=34;[[R-110,"المعلم الزائر",v("visitor")],[397,"المعلم المُزار",v("visited")],[L+110,"منسق نافس","خالد ناشي السعدي"]].forEach(([cx,a,b])=>{T(a,cx,y,{s:13,w:700,a:"center"});T(b,cx,y+22,{s:13,a:"center"});T("التوقيع: ............",cx,y+44,{s:12,a:"center"})});
+y+=34;[[R-110,"المعلم الزائر",v("visitor")],[397,"المعلم المُزار",v("visited")],[L+110,"مدير المدرسة","عبدالإله حمود المطلق"]].forEach(([cx,a,b])=>{T(a,cx,y,{s:13,w:700,a:"center"});T(b,cx,y+22,{s:13,a:"center"});T("التوقيع: ............",cx,y+44,{s:12,a:"center"})});
 T("سجل الاختبارات الوطنية (نافس) ١٤٤٨هـ | المدرسة المحمدية الابتدائية",397,Math.max(y+80,H-24),{s:10.5,c:"#888",a:"center"});
 return c}
 $("share").onclick=async()=>{if(!check())return;$("msg").style.color="#17695C";$("msg").textContent="جاري تجهيز الصورة…";
